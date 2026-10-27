@@ -93,9 +93,45 @@ lonVul_plot <- ggplot(comb_data_filter_spec, aes(x = LongevityWild, y = Vulnerab
 ## Binning data and assigning custom text labels
 Vul_binned <- comb_data_filter_spec %>%
   mutate("BinnedVul" = cut(Vulnerability,
-                     breaks = c(0, 25, 50, 75, 100), 
-                     labels = c("Low", "Moderately Low", "Moderately High", "High")))
-
-
+                     breaks = c(0, 50, 75, 100), 
+                     labels = c("Low", "Moderately High", "High")))
 Vul_binned
 
+
+print(Vul_binned, n = 59)
+
+dat <- Vul_binned %>%
+  mutate(BinnedVul = factor(BinnedVul, levels = c("Low", "Moderately High", "High")),
+         log_Length    = log10(Length),
+         log_Longevity = log10(LongevityWild),
+         log_AgeMat    = log10(AgeMatMin),
+         log_Fecundity = log10(FecundityMax))
+
+dat %>% count(BinnedVul)
+
+
+## One-way anova test
+
+fitLength <- aov(log_Length ~ BinnedVul, data = dat)
+
+# check Pr(>F)
+
+summary(fitLength)
+
+# which pairs differ
+
+TukeyHSD(fitLength)
+
+
+fitLongevity <- aov(log_Longevity ~ BinnedVul, data = dat)
+summary(fitLongevity)
+TukeyHSD(fitLongevity)
+
+
+fitAgeMat <- aov(log_AgeMat ~ BinnedVul, data = dat)
+summary(fitAgeMat)
+TukeyHSD(fitAgeMat)
+
+fitFecundity <- aov(log_Fecundity ~ BinnedVul, data = dat)
+summary(fitFecundity)
+TukeyHSD(fitFecundity)
