@@ -88,3 +88,14 @@ lonVul_plot <- ggplot(comb_data_filter_spec, aes(x = LongevityWild, y = Vulnerab
 ##Note: fecundity outlier is skewing results so we may have to omit from dataset
 
 
+
+
+## Binning data and assigning custom text labels
+Vul_binned <- comb_data_filter_spec %>%
+  mutate("BinnedVul" = cut(Vulnerability,
+                     breaks = c(0, 25, 50, 75, 100), 
+                     labels = c("Low", "Moderately Low", "Moderately High", "High")))
+
+
+Vul_binned
+
