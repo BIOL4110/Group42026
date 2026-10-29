@@ -6,6 +6,7 @@ spec <- fb_tbl("species")
 mat <- fb_tbl("maturity")
 fec <- fb_tbl("fecundity")
 
+
 ## filter datasets to only include the columns we want, keep species code as the
 ## common identifier
 spec_filtered <- spec |> 
@@ -47,30 +48,6 @@ comb_data_filter_spec <- comb_data_clean |>
   distinct(Species, .keep_all = TRUE)
 comb_data_filter_spec
 
-
-<<<<<<< HEAD
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-=======
->>>>>>> 30b16c1bf181a0b6e756871d844c1bfb4fbe554f
 ### Plots
 ## plot vulnerability against the traits
 
@@ -102,29 +79,15 @@ lonVul_plot <- ggplot(comb_data_filter_spec, aes(x = LongevityWild, y = Vulnerab
     x = "Longevity(Wild)") +
   theme_bw()
 
-<<<<<<< HEAD
 library(dplyr)
 
 comb_data_filter_spec |> 
   summarise(SampleSize = n(), .groups = "drop")
 
   ggplot(comb_data_filter_spec)
-=======
 
 
-
->>>>>>> 30b16c1bf181a0b6e756871d844c1bfb4fbe554f
-
-
-
-##Note: fecundity outlier is skewing results so we may have to omit from dataset
-
-
-<<<<<<< HEAD
-=======
-
-
-## Binning data and assigning custom text labels
+###Binning data and assigning custom text labels
 Vul_binned <- comb_data_filter_spec %>%
   mutate("BinnedVul" = cut(Vulnerability,
                      breaks = c(0, 50, 75, 100), 
@@ -169,4 +132,7 @@ TukeyHSD(fitAgeMat)
 fitFecundity <- aov(log_Fecundity ~ BinnedVul, data = dat)
 summary(fitFecundity)
 TukeyHSD(fitFecundity)
->>>>>>> 30b16c1bf181a0b6e756871d844c1bfb4fbe554f
+
+
+###Testing
+
