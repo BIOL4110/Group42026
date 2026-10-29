@@ -136,6 +136,27 @@ TukeyHSD(fitFecundity)
 
 #### Figure Creation
 
+install.packages("patchwork")
+library(patchwork)
+library(ggplot2)
+
+p1 <- ggplot(dat, aes(BinnedVul, log_Longevity)) +
+  geom_boxplot() +
+  geom_jitter(width = 0.15)
+
+p2 <- ggplot(dat, aes(BinnedVul, log_AgeMat)) +
+  geom_boxplot() +
+  geom_jitter(width = 0.15)
+
+p3 <- ggplot(dat, aes(BinnedVul, log_Fecundity)) +
+  geom_boxplot() +
+  geom_jitter(width = 0.15)
+
+p4<-ggplot(dat, aes(BinnedVul, log_Length))+
+  geom_boxplot()+
+  geom_jitter(width = 0.15)
+
+p1 + p2 + p3 + p4
 
 
 
