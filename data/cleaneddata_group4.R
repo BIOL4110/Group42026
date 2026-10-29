@@ -48,6 +48,7 @@ comb_data_filter_spec <- comb_data_clean |>
 comb_data_filter_spec
 
 
+<<<<<<< HEAD
 
 
 
@@ -68,6 +69,8 @@ comb_data_filter_spec
 
 
 
+=======
+>>>>>>> 30b16c1bf181a0b6e756871d844c1bfb4fbe554f
 ### Plots
 ## plot vulnerability against the traits
 
@@ -99,15 +102,71 @@ lonVul_plot <- ggplot(comb_data_filter_spec, aes(x = LongevityWild, y = Vulnerab
     x = "Longevity(Wild)") +
   theme_bw()
 
+<<<<<<< HEAD
 library(dplyr)
 
 comb_data_filter_spec |> 
   summarise(SampleSize = n(), .groups = "drop")
 
   ggplot(comb_data_filter_spec)
+=======
+
+
+
+>>>>>>> 30b16c1bf181a0b6e756871d844c1bfb4fbe554f
 
 
 
 ##Note: fecundity outlier is skewing results so we may have to omit from dataset
 
 
+<<<<<<< HEAD
+=======
+
+
+## Binning data and assigning custom text labels
+Vul_binned <- comb_data_filter_spec %>%
+  mutate("BinnedVul" = cut(Vulnerability,
+                     breaks = c(0, 50, 75, 100), 
+                     labels = c("Low", "Moderately High", "High")))
+Vul_binned
+
+
+print(Vul_binned, n = 59)
+
+dat <- Vul_binned %>%
+  mutate(BinnedVul = factor(BinnedVul, levels = c("Low", "Moderately High", "High")),
+         log_Length    = log10(Length),
+         log_Longevity = log10(LongevityWild),
+         log_AgeMat    = log10(AgeMatMin),
+         log_Fecundity = log10(FecundityMax))
+
+dat %>% count(BinnedVul)
+
+
+## One-way anova test
+
+fitLength <- aov(log_Length ~ BinnedVul, data = dat)
+
+# check Pr(>F)
+
+summary(fitLength)
+
+# which pairs differ
+
+TukeyHSD(fitLength)
+
+
+fitLongevity <- aov(log_Longevity ~ BinnedVul, data = dat)
+summary(fitLongevity)
+TukeyHSD(fitLongevity)
+
+
+fitAgeMat <- aov(log_AgeMat ~ BinnedVul, data = dat)
+summary(fitAgeMat)
+TukeyHSD(fitAgeMat)
+
+fitFecundity <- aov(log_Fecundity ~ BinnedVul, data = dat)
+summary(fitFecundity)
+TukeyHSD(fitFecundity)
+>>>>>>> 30b16c1bf181a0b6e756871d844c1bfb4fbe554f
