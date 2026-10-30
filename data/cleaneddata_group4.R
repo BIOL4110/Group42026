@@ -140,23 +140,61 @@ install.packages("patchwork")
 library(patchwork)
 library(ggplot2)
 
-p1 <- ggplot(dat, aes(BinnedVul, log_Longevity)) +
-  geom_boxplot() +
-  geom_jitter(width = 0.15)
+cols<-c("Low"="skyblue", 
+        "Moderately High"= "gold",
+        "High"="red")
 
-p2 <- ggplot(dat, aes(BinnedVul, log_AgeMat)) +
-  geom_boxplot() +
-  geom_jitter(width = 0.15)
+Log_Longevity_Plot <- ggplot(dat, aes(BinnedVul, 
+                      log_Longevity,
+                      fill=BinnedVul,
+                      colour=BinnedVul)) +
+  geom_boxplot(alpha=0.5) +
+  geom_jitter(width = 0.15, size=3)+
+  scale_fill_manual(values=cols)+
+  scale_colour_manual(values=cols)+
+  theme_classic()+
+  theme(legend.position = "none")+
+  labs(x="Vulnerability Category",
+       y="Log Longevity")
 
-p3 <- ggplot(dat, aes(BinnedVul, log_Fecundity)) +
-  geom_boxplot() +
-  geom_jitter(width = 0.15)
+Log_Age_of_Maturity_Plot <- ggplot(dat, aes(BinnedVul, log_AgeMat,
+                      fill=BinnedVul,
+                      colour=BinnedVul)) +
+  geom_boxplot(alpha=0.5) +
+  geom_jitter(width = 0.15, size=3)+
+  scale_fill_manual(values=cols)+
+  scale_colour_manual(values=cols)+
+  theme_classic()+
+  theme(legend.position = "none")+
+  labs(x="Vulnerability Category",
+       y="Log Age at Maturity")
 
-p4<-ggplot(dat, aes(BinnedVul, log_Length))+
-  geom_boxplot()+
-  geom_jitter(width = 0.15)
+Log_Fecundity_Plot <- ggplot(dat, aes(BinnedVul, log_Fecundity,
+                      fill=BinnedVul,
+                      colour=BinnedVul)) +
+  geom_boxplot(alpha=0.5) +
+  geom_jitter(width = 0.15, size=3)+
+  scale_fill_manual(values=cols)+
+  scale_colour_manual(values=cols)+
+  theme_classic()+
+  theme(legend.position = "none")+
+  labs(x="Vulnerability Category",
+       y="Log Fecundity")
 
-p1 + p2 + p3 + p4
+Log_Length_Plot <-ggplot(dat, aes(BinnedVul, log_Length,
+                    fill=BinnedVul,
+                    colour=BinnedVul)) +
+  geom_boxplot(alpha=0.5) +
+  geom_jitter(width = 0.15, size=3)+
+  scale_fill_manual(values=cols)+
+  scale_colour_manual(values=cols)+
+  theme_classic()+
+  theme(legend.position = "none")+
+  labs(x="Vulnerability Category",
+       y="Log Length")
+
+Log_Longevity_Plot + Log_Age_of_Maturity_Plot+
+  Log_Fecundity_Plot + Log_Length_Plot
 
 
 
