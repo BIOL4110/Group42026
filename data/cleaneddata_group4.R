@@ -148,8 +148,8 @@ Log_Longevity_Plot <- ggplot(dat, aes(BinnedVul,
                       log_Longevity,
                       fill=BinnedVul,
                       colour=BinnedVul)) +
-  geom_boxplot(alpha=0.5) +
-  geom_jitter(width = 0.15, size=3)+
+  geom_boxplot(alpha=0.5, colour = 'black') +
+  geom_jitter(aes(fill=BinnedVul),shape=21, colour='black', width=0.15,size=3,stroke=0.7)+
   scale_fill_manual(values=cols)+
   scale_colour_manual(values=cols)+
   theme_classic()+
@@ -160,8 +160,8 @@ Log_Longevity_Plot <- ggplot(dat, aes(BinnedVul,
 Log_Age_of_Maturity_Plot <- ggplot(dat, aes(BinnedVul, log_AgeMat,
                       fill=BinnedVul,
                       colour=BinnedVul)) +
-  geom_boxplot(alpha=0.5) +
-  geom_jitter(width = 0.15, size=3)+
+  geom_boxplot(alpha=0.5, colour = 'black') +
+  geom_jitter(aes(fill=BinnedVul),shape=21, colour='black', width=0.15,size=3,stroke=0.7)+
   scale_fill_manual(values=cols)+
   scale_colour_manual(values=cols)+
   theme_classic()+
@@ -172,8 +172,8 @@ Log_Age_of_Maturity_Plot <- ggplot(dat, aes(BinnedVul, log_AgeMat,
 Log_Fecundity_Plot <- ggplot(dat, aes(BinnedVul, log_Fecundity,
                       fill=BinnedVul,
                       colour=BinnedVul)) +
-  geom_boxplot(alpha=0.5) +
-  geom_jitter(width = 0.15, size=3)+
+  geom_boxplot(alpha=0.5, colour = 'black') +
+  geom_jitter(aes(fill=BinnedVul),shape=21, colour='black', width=0.15,size=3,stroke=0.7)+
   scale_fill_manual(values=cols)+
   scale_colour_manual(values=cols)+
   theme_classic()+
@@ -184,8 +184,8 @@ Log_Fecundity_Plot <- ggplot(dat, aes(BinnedVul, log_Fecundity,
 Log_Length_Plot <-ggplot(dat, aes(BinnedVul, log_Length,
                     fill=BinnedVul,
                     colour=BinnedVul)) +
-  geom_boxplot(alpha=0.5) +
-  geom_jitter(width = 0.15, size=3)+
+  geom_boxplot(alpha=0.5, colour = 'black') +
+  geom_jitter(aes(fill=BinnedVul),shape=21, colour='black', width=0.15,size=3,stroke=0.7)+
   scale_fill_manual(values=cols)+
   scale_colour_manual(values=cols)+
   theme_classic()+
