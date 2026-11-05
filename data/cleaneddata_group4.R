@@ -1,6 +1,7 @@
 library(rfishbase)
 library(dplyr)
 library(ggplot2)
+library(broom)
 ### Tables used
 spec <- fb_tbl("species")
 mat <- fb_tbl("maturity")
@@ -119,19 +120,25 @@ summary(fitLength)
 
 TukeyHSD(fitLength)
 
+# Determine 95% confidence intervals
+
+tidy(TukeyHSD(fitLength))
+
 
 fitLongevity <- aov(log_Longevity ~ BinnedVul, data = dat)
 summary(fitLongevity)
 TukeyHSD(fitLongevity)
-
+tidy(TukeyHSD(fitLongevity))
 
 fitAgeMat <- aov(log_AgeMat ~ BinnedVul, data = dat)
 summary(fitAgeMat)
 TukeyHSD(fitAgeMat)
+tidy(TukeyHSD(fitAgeMat))
 
 fitFecundity <- aov(log_Fecundity ~ BinnedVul, data = dat)
 summary(fitFecundity)
 TukeyHSD(fitFecundity)
+tidy(TukeyHSD(fitFecundity))
 
 
 #### Figure Creation
