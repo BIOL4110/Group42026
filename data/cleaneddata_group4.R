@@ -124,21 +124,28 @@ TukeyHSD(fitLength)
 
 tidy(TukeyHSD(fitLength))
 
+# Determine r.squared value
+
+glance(fitLength)
+
 
 fitLongevity <- aov(log_Longevity ~ BinnedVul, data = dat)
 summary(fitLongevity)
 TukeyHSD(fitLongevity)
 tidy(TukeyHSD(fitLongevity))
+glance(fitLongevity)
 
 fitAgeMat <- aov(log_AgeMat ~ BinnedVul, data = dat)
 summary(fitAgeMat)
 TukeyHSD(fitAgeMat)
 tidy(TukeyHSD(fitAgeMat))
+glance(fitAgeMat)
 
 fitFecundity <- aov(log_Fecundity ~ BinnedVul, data = dat)
 summary(fitFecundity)
 TukeyHSD(fitFecundity)
 tidy(TukeyHSD(fitFecundity))
+glance(fitFecundity)
 
 
 #### Figure Creation
