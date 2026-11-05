@@ -2,6 +2,7 @@ library(rfishbase)
 library(dplyr)
 library(ggplot2)
 library(broom)
+library(Hmisc)
 ### Tables used
 spec <- fb_tbl("species")
 mat <- fb_tbl("maturity")
@@ -207,6 +208,8 @@ Log_Length_Plot <-ggplot(dat, aes(BinnedVul, log_Length,
 
 Log_Longevity_Plot + Log_Age_of_Maturity_Plot+
   Log_Fecundity_Plot + Log_Length_Plot
+
+
 ##Plots with confidence intervals
 Log_Longevity_Plot_CI <- ggplot(dat, aes(BinnedVul, 
                                          log_Longevity,
@@ -287,7 +290,6 @@ Log_Length_Plot_CI <-ggplot(dat, aes(BinnedVul, log_Length,
 
 Log_Longevity_Plot_CI + Log_Age_of_Maturity_Plot_CI+
   Log_Fecundity_Plot_CI + Log_Length_Plot_CI
-
 
 
 
