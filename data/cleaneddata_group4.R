@@ -1,15 +1,19 @@
+#Install packages if you do not already have the following. 
+#Load Libraries
 library(rfishbase)
 library(dplyr)
 library(ggplot2)
 library(broom)
 library(Hmisc)
-### Tables used
+library(patchwork)
+library(ggplot2)
+### Tables used ###
 spec <- fb_tbl("species")
 mat <- fb_tbl("maturity")
 fec <- fb_tbl("fecundity")
 
 
-## filter datasets to only include the columns we want, keep species code as the
+## filter data sets to only include the columns we want, keep species code as the
 ## common identifier
 spec_filtered <- spec |> 
   select(SpecCode, Species, Vulnerability, AnaCat, Length)
@@ -30,7 +34,7 @@ ana_spec_filtered <- spec |>
   filter(AnaCat == "anadromous")
 ana_spec_filtered
 
-### Join the 3 datasets together
+### Join the 3 datasets together ###
 
 combined_data <- ana_spec_filtered |> 
   left_join(mat_filtered, by = "SpecCode") |> 
@@ -50,7 +54,7 @@ comb_data_filter_spec <- comb_data_clean |>
   distinct(Species, .keep_all = TRUE)
 comb_data_filter_spec
 
-### Plots
+### Exploratory Plots ###
 ## plot vulnerability against the traits
 
 lenVul_plot <- ggplot(comb_data_filter_spec, aes(x = Length, y = Vulnerability)) +
@@ -81,7 +85,6 @@ lonVul_plot <- ggplot(comb_data_filter_spec, aes(x = LongevityWild, y = Vulnerab
     x = "Longevity(Wild)") +
   theme_bw()
 
-library(dplyr)
 
 comb_data_filter_spec |> 
   summarise(SampleSize = n(), .groups = "drop")
@@ -89,7 +92,7 @@ comb_data_filter_spec |>
   ggplot(comb_data_filter_spec)
 
 
-###Binning data and assigning custom text labels
+### Binning data and assigning custom text labels ###
 Vul_binned <- comb_data_filter_spec %>%
   mutate("BinnedVul" = cut(Vulnerability,
                      breaks = c(0, 50, 75, 100), 
@@ -108,7 +111,7 @@ dat <- Vul_binned %>%
 
 dat %>% count(BinnedVul)
 
-
+### Analysis ###
 ## One-way anova test
 
 fitLength <- aov(log_Length ~ BinnedVul, data = dat)
@@ -149,9 +152,7 @@ tidy(TukeyHSD(fitFecundity))
 glance(fitFecundity)
 
 
-#### Figure Creation
-library(patchwork)
-library(ggplot2)
+#### Figure Creation ###
 
 cols<-c("Low"="skyblue", 
         "Moderately High"= "gold",
@@ -210,7 +211,8 @@ Log_Longevity_Plot + Log_Age_of_Maturity_Plot+
   Log_Fecundity_Plot + Log_Length_Plot
 
 
-##Plots with confidence intervals
+##Plots with confidence intervals 
+
 Log_Longevity_Plot_CI <- ggplot(dat, aes(BinnedVul, 
                                          log_Longevity,
                                          fill=BinnedVul,

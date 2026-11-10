@@ -1,6 +1,4 @@
-library(dplyr)
-library(readr)
-
+### Analysis ###
 ## One-way anova test
 
 fitLength <- aov(log_Length ~ BinnedVul, data = dat)
