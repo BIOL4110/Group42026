@@ -157,11 +157,16 @@ TukeyHSD(fitFecundity)
 tidy(TukeyHSD(fitFecundity))
 glance(fitFecundity)
 
-# Run MANOVA test
-m <- manova(cbind(log_Length, log_Longevity, log_AgeMat, log_Fecundity) ~ BinnedVul, data = dat)
-summary(m, test = "Pillai")
+# Run MANOVA tests
+MANOVA_all <- manova(cbind(log_Length, log_Longevity, log_AgeMat, log_Fecundity) ~ BinnedVul, data = dat)
+summary(MANOVA_all, test = "Pillai")
 
-summary.aov(m)
+summary.aov(MANOVA_all)
+
+MANOVA_Length <- manova(cbind(log_Longevity, log_AgeMat, log_Fecundity) ~ log_Length, data = dat)
+summary(MANOVA_Length, test = "Pillai")
+
+summary.aov(MANOVA_Length)
 
 #### Figure Creation ###
 
@@ -303,6 +308,3 @@ Log_Length_Plot_CI <-ggplot(dat, aes(BinnedVul, log_Length,
 
 Log_Longevity_Plot_CI + Log_Age_of_Maturity_Plot_CI+
   Log_Fecundity_Plot_CI + Log_Length_Plot_CI
-
-
-
