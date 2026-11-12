@@ -7,6 +7,7 @@ library(broom)
 library(Hmisc)
 library(patchwork)
 library(ggplot2)
+library(pwr)
 ### Tables used ###
 spec <- fb_tbl("species")
 mat <- fb_tbl("maturity")
@@ -112,6 +113,11 @@ dat <- Vul_binned %>%
 dat %>% count(BinnedVul)
 
 ### Analysis ###
+
+# Is an ANOVA the right analysis method
+
+pwr.anova.test(k = 3, n = 59, f = 0.25, sig.level = 0.05)
+
 ## One-way anova test
 
 fitLength <- aov(log_Length ~ BinnedVul, data = dat)
@@ -292,7 +298,6 @@ Log_Length_Plot_CI <-ggplot(dat, aes(BinnedVul, log_Length,
 
 Log_Longevity_Plot_CI + Log_Age_of_Maturity_Plot_CI+
   Log_Fecundity_Plot_CI + Log_Length_Plot_CI
-
 
 
 
