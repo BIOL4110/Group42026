@@ -139,3 +139,27 @@ Log_Length_Plot_CI <-ggplot(dat, aes(BinnedVul, log_Length,
 
 Log_Longevity_Plot_CI + Log_Age_of_Maturity_Plot_CI+
   Log_Fecundity_Plot_CI + Log_Length_Plot_CI
+
+### MANOVA Plots ###
+log_length_MANOVA<-40.891
+log_longevity_MANOVA<-54.307
+log_AgeMat_MANOVA<-37.867
+log_Fecundity_MANOVA<-12.883
+
+df_MANOVA<-data.frame(variable=c("Length", 'Longevity', 'Age at Maturity', 'Fecundity'),
+                      F_value=c(log_length_MANOVA, log_longevity_MANOVA, 
+                                log_AgeMat_MANOVA, log_Fecundity_MANOVA))
+
+# Order bars from highest to lowest F_value
+df_MANOVA$variable <- factor(df_MANOVA$variable, levels = df_MANOVA$variable[order(-df_MANOVA$F_value)])
+
+# Highlight the lowest value
+df_MANOVA$highlight <- df_MANOVA$F_value == min(df_MANOVA$F_value)
+
+ggplot(df_MANOVA, aes(x = variable, y = F_value, fill = highlight)) +
+  geom_col(width = 0.65, show.legend = FALSE) +
+  geom_text(aes(label = round(F_value, 1)), vjust = -0.5, size = 4) +
+  scale_fill_manual(values = c("FALSE" = "grey60", "TRUE" = "firebrick")) +
+  labs(x = NULL, y = "F-value (MANOVA)") +
+  ylim(0, max(df_MANOVA$F_value) * 1.15) +
+  theme_classic(base_size = 14)
