@@ -34,3 +34,8 @@ m <- manova(cbind(log_Length, log_Longevity, log_AgeMat, log_Fecundity) ~ Binned
 summary(m, test = "Pillai")
 
 summary.aov(m)
+
+MANOVA_Length <- manova(cbind(log_Longevity, log_AgeMat, log_Fecundity) ~ log_Length, data = dat)
+summary(MANOVA_Length, test = "Pillai")
+
+summary.aov(MANOVA_Length)
