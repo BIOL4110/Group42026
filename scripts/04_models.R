@@ -28,3 +28,9 @@ TukeyHSD(fitAgeMat)
 fitFecundity <- aov(log_Fecundity ~ BinnedVul, data = dat)
 summary(fitFecundity)
 TukeyHSD(fitFecundity)
+
+# Run MANOVA test
+m <- manova(cbind(log_Length, log_Longevity, log_AgeMat, log_Fecundity) ~ BinnedVul, data = dat)
+summary(m, test = "Pillai")
+
+summary.aov(m)
