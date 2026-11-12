@@ -1,4 +1,8 @@
 ### Analysis ###
+# Is an ANOVA the right analysis method
+
+pwr.anova.test(k = 3, n = 59, f = 0.25, sig.level = 0.05)
+
 ## One-way anova test
 
 fitLength <- aov(log_Length ~ BinnedVul, data = dat)
