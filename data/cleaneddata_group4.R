@@ -8,6 +8,7 @@ library(Hmisc)
 library(patchwork)
 library(ggplot2)
 library(pwr)
+library (tidyverse)
 ### Tables used ###
 spec <- fb_tbl("species")
 mat <- fb_tbl("maturity")
@@ -333,4 +334,30 @@ ggplot(df_MANOVA, aes(x = variable, y = F_value, fill = highlight)) +
   ylim(0, max(df_MANOVA$F_value) * 1.15) +
   theme_classic(base_size = 14)
   
-                       
+### Tukey CI Comparison Plot ###
+
+# Collect the High - Low Tukey comparison from each model
+fits <- list("Fecundity"       = fitFecundity,
+  "Body length"     = fitLength,
+  "Longevity"       = fitLongevity,
+  "Age at maturity" = fitAgeMat)
+
+effects <- purrr::map_dfr(fits,~ tidy(TukeyHSD(.x)) |> 
+                            filter(contrast == "High-Low"),.id = "Trait")
+
+effects |> select(Trait, estimate, conf.low, conf.high, adj.p.value)
+
+# Plot: bars = mean difference, whiskers = 95% CI
+effect_plot <- ggplot(effects,
+                      aes(x = estimate, y = reorder(Trait, estimate))) +
+  geom_col(fill = "#17446E", width = 0.6) +
+  geom_errorbar(aes(xmin = conf.low, xmax = conf.high),
+                width = 0.25, linewidth = 0.9) +
+  geom_vline(xintercept = 0, linewidth = 0.6) +
+  geom_text(aes(label = sprintf("%.2f", estimate)),
+            hjust = -0.3, vjust = -1.2, size = 6) +
+  labs(x = "High minus Low (difference in mean log10 values)",
+       y = NULL) +
+  theme_classic(base_size = 20)
+
+effect_plot
