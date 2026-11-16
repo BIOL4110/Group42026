@@ -183,7 +183,7 @@ Log_Longevity_Plot <- ggplot(dat, aes(BinnedVul,
   geom_jitter(aes(fill=BinnedVul),shape=21, colour='black', width=0.15,size=2,stroke=0.7)+
   scale_fill_manual(values=cols)+
   scale_colour_manual(values=cols)+
-  theme_classic()+
+  theme_classic(base_size = 15)+
   theme(legend.position = "none")+
   labs(x="Vulnerability Category",
        y="Log Longevity")
@@ -195,7 +195,7 @@ Log_Age_of_Maturity_Plot <- ggplot(dat, aes(BinnedVul, log_AgeMat,
   geom_jitter(aes(fill=BinnedVul),shape=21, colour='black', width=0.15,size=2,stroke=0.7)+
   scale_fill_manual(values=cols)+
   scale_colour_manual(values=cols)+
-  theme_classic()+
+  theme_classic(base_size = 15)+
   theme(legend.position = "none")+
   labs(x="Vulnerability Category",
        y="Log Age at Maturity")
@@ -207,7 +207,7 @@ Log_Fecundity_Plot <- ggplot(dat, aes(BinnedVul, log_Fecundity,
   geom_jitter(aes(fill=BinnedVul),shape=21, colour='black', width=0.15,size=2,stroke=0.7)+
   scale_fill_manual(values=cols)+
   scale_colour_manual(values=cols)+
-  theme_classic()+
+  theme_classic(base_size = 15)+
   theme(legend.position = "none")+
   labs(x="Vulnerability Category",
        y="Log Fecundity")
@@ -219,7 +219,7 @@ Log_Length_Plot <-ggplot(dat, aes(BinnedVul, log_Length,
   geom_jitter(aes(fill=BinnedVul),shape=21, colour='black', width=0.15,size=2,stroke=0.7)+
   scale_fill_manual(values=cols)+
   scale_colour_manual(values=cols)+
-  theme_classic()+
+  theme_classic(base_size = 15)+
   theme(legend.position = "none")+
   labs(x="Vulnerability Category",
        y="Log Length")
@@ -245,7 +245,7 @@ Log_Longevity_Plot_CI <- ggplot(dat, aes(BinnedVul,
   ) +
   scale_fill_manual(values=cols)+
   scale_colour_manual(values=cols)+
-  theme_classic()+
+  theme_classic(base_size = 15)+
   theme(legend.position = "none")+
   labs(x="Vulnerability Category",
        y="Log Longevity")
@@ -264,7 +264,7 @@ Log_Age_of_Maturity_Plot_CI <- ggplot(dat, aes(BinnedVul, log_AgeMat,
   ) +
   scale_fill_manual(values=cols)+
   scale_colour_manual(values=cols)+
-  theme_classic()+
+  theme_classic(base_size = 15)+
   theme(legend.position = "none")+
   labs(x="Vulnerability Category",
        y="Log Age at Maturity")
@@ -283,7 +283,7 @@ Log_Fecundity_Plot_CI <- ggplot(dat, aes(BinnedVul, log_Fecundity,
   ) +
   scale_fill_manual(values=cols)+
   scale_colour_manual(values=cols)+
-  theme_classic()+
+  theme_classic(base_size = 15)+
   theme(legend.position = "none")+
   labs(x="Vulnerability Category",
        y="Log Fecundity")
@@ -302,7 +302,7 @@ Log_Length_Plot_CI <-ggplot(dat, aes(BinnedVul, log_Length,
   ) +
   scale_fill_manual(values=cols)+
   scale_colour_manual(values=cols)+
-  theme_classic()+
+  theme_classic(base_size = 15)+
   theme(legend.position = "none")+
   labs(x="Vulnerability Category",
        y="Log Length")
