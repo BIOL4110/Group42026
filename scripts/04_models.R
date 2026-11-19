@@ -3,6 +3,25 @@
 
 pwr.anova.test(k = 3, n = 59, f = 0.25, sig.level = 0.05)
 
+# Bartlett test for homogeneity 
+bartlett.test(log_Length ~ BinnedVul, data = dat) 
+bartlett.test(log_Longevity ~ BinnedVul, data = dat) 
+bartlett.test(log_AgeMat ~ BinnedVul, data = dat)
+bartlett.test(log_Fecundity ~ BinnedVul, data = dat)
+
+
+#Shapiro-Wilk test for variance
+shapiro.test(residuals(fitLength)) 
+shapiro.test(residuals(fitLongevity))
+shapiro.test(residuals(fitAgeMat))
+shapiro.test(residuals(fitFecundity)) 
+
+
+# Table of ANOVA verification
+flextable(assump_tbl |> mutate(across(where(is.numeric), ~ round(.x, 3)))) |> autofit()|> 
+  save_as_docx(path = "assumption_tests.docx")
+
+
 ## One-way anova test
 
 fitLength <- aov(log_Length ~ BinnedVul, data = dat)
