@@ -1,6 +1,4 @@
 #### Figure Creation ###
-library(patchwork)
-library(ggplot2)
 
 cols<-c("Low"="skyblue", 
         "Moderately High"= "gold",
@@ -58,6 +56,7 @@ Log_Length_Plot <-ggplot(dat, aes(BinnedVul, log_Length,
 Log_Longevity_Plot + Log_Age_of_Maturity_Plot+
   Log_Fecundity_Plot + Log_Length_Plot
 
+ggsave("LogPlots.png")
 
 ##Plots with confidence intervals 
 
@@ -140,6 +139,7 @@ Log_Length_Plot_CI <-ggplot(dat, aes(BinnedVul, log_Length,
 
 Log_Longevity_Plot_CI + Log_Age_of_Maturity_Plot_CI+
   Log_Fecundity_Plot_CI + Log_Length_Plot_CI
+ggsave("LogPlotsCI.png")
 
 ### MANOVA Plots ###
 log_length_MANOVA<-40.891
@@ -164,6 +164,7 @@ ggplot(df_MANOVA, aes(x = variable, y = F_value, fill = highlight)) +
   labs(x = NULL, y = "F-value (MANOVA)") +
   ylim(0, max(df_MANOVA$F_value) * 1.15) +
   theme_classic(base_size = 14)
+ggsave("MANOVA.png")  
 
 ### Tukey CI Comparison Plot ###
 
@@ -192,3 +193,4 @@ effect_plot <- ggplot(effects,
   theme_classic(base_size = 20)
 
 effect_plot
+ggsave("EffectPlot.png")
