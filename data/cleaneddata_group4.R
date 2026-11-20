@@ -336,7 +336,7 @@ log_longevity_MANOVA<-54.307
 log_AgeMat_MANOVA<-37.867
 log_Fecundity_MANOVA<-12.883
 
-df_MANOVA<-data.frame(variable=c("Length", 'Longevity', 'Age at Maturity', 'Fecundity'),
+df_MANOVA<-data.frame(variable=c("Body Length", 'Longevity', 'Age at Maturity', 'Fecundity'),
                       F_value=c(log_length_MANOVA, log_longevity_MANOVA, 
                                 log_AgeMat_MANOVA, log_Fecundity_MANOVA))
 
