@@ -9,6 +9,7 @@ library(patchwork)
 library(ggplot2)
 library(pwr)
 library (tidyverse)
+library(flextable)
 ### Tables used ###
 spec <- fb_tbl("species")
 mat <- fb_tbl("maturity")
@@ -126,11 +127,6 @@ bartlett.test(log_AgeMat ~ BinnedVul, data = dat)
 bartlett.test(log_Fecundity ~ BinnedVul, data = dat)
 
 
-
-# Table of ANOVA verification
-flextable(assump_tbl |> mutate(across(where(is.numeric), ~ round(.x, 3)))) |> autofit()|> 
-  save_as_docx(path = "assumption_tests.docx")
-
 ## One-way anova test
 
 fitLength <- aov(log_Length ~ BinnedVul, data = dat)
@@ -201,6 +197,12 @@ assump_tbl <- purrr::map2_dfr(fits, responses, function(f, v) {
 }, .id = "Trait")
 
 assump_tbl |> mutate(across(where(is.numeric), ~ round(.x, 3)))
+
+
+# Table of ANOVA verification
+flextable(assump_tbl |> mutate(across(where(is.numeric), ~ round(.x, 3)))) |> autofit()|> 
+  save_as_docx(path = "assumption_tests.docx")
+
 
 # Run MANOVA tests
 MANOVA_all <- manova(cbind(log_Length, log_Longevity, log_AgeMat, log_Fecundity) ~ BinnedVul, data = dat)
