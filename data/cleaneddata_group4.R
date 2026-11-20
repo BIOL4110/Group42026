@@ -118,7 +118,7 @@ dat %>% count(BinnedVul)
 
 # Is an ANOVA the right analysis method
 
-pwr.anova.test(k = 3, n = 59, f = 0.25, sig.level = 0.05)
+pwr.anova.test(k = 3, n = 12, f = 0.25, sig.level = 0.05)
 
 # Bartlett test for homogeneity 
 bartlett.test(log_Length ~ BinnedVul, data = dat) 
