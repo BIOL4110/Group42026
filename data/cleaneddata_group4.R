@@ -6,9 +6,8 @@ library(ggplot2)
 library(broom)
 library(Hmisc)
 library(patchwork)
-library(ggplot2)
 library(pwr)
-library (tidyverse)
+library(tidyverse)
 library(flextable)
 
 ### Tables used ###
