@@ -118,7 +118,7 @@ dat %>% count(BinnedVul)
 
 # Is an ANOVA the right analysis method
 
-pwr.anova.test(k = 3, n = 12, f = 0.25, sig.level = 0.05)
+pwr.anova.test(k = 3, n = 59, f = 0.25, sig.level = 0.05)
 
 # Bartlett test for homogeneity 
 bartlett.test(log_Length ~ BinnedVul, data = dat) 
@@ -273,7 +273,7 @@ Log_Length_Plot <-ggplot(dat, aes(BinnedVul, log_Length,
 Log_Longevity_Plot + Log_Age_of_Maturity_Plot+
   Log_Fecundity_Plot + Log_Length_Plot
 
-ggsave("LogPlots.png")
+#ggsave("LogPlots.png")
 
 ##Plots with confidence intervals 
 
