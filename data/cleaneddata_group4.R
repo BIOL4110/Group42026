@@ -201,7 +201,7 @@ assump_tbl |> mutate(across(where(is.numeric), ~ round(.x, 3)))
 
 # Table of ANOVA verification
 flextable(assump_tbl |> mutate(across(where(is.numeric), ~ round(.x, 3)))) |> autofit()|> 
-  save_as_docx(path = "assumption_tests.docx")
+  #save_as_docx(path = "assumption_tests.docx")
 
 
 # Run MANOVA tests
