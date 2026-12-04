@@ -10,20 +10,12 @@ Froese, R., & Pauly, D. (Eds.). (2026). FishBase. World Wide Web electronic publ
 # Required R Packages
 The following R packages were used to access, clean, run analysis, and create figures with the data:
 
-broom
-
-dplyr
-
-flextable
-
-ggplot2
-
-Hmisc
-
-patchwork
-
-pwr
-
-rfishbase
-
-tidyverse
+*broom
+*dplyr
+*flextable
+*ggplot2
+*Hmisc
+*patchwork
+*pwr
+*rfishbase
+*tidyverse
