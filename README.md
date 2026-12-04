@@ -5,6 +5,8 @@ Our team agreement is [here](https://github.com/katecd/TeamagreementGroup4/blob/
 
 Our data dictionary is [here](https://github.com/katecd/Group4/blob/main/docs/data_dictionary.pdf)
 
+Our final paper is [here](https://github.com/katecd/Group4/blob/1fb072cf34e965a6277fe526758f65e110ec43e6/docs/Group4_FinalPaper.pdf)
+
 # Project Description
 We examined the effects of life history traits on the intrinsic vulnerability of Anadromous fishes. We selected four unique life history traits: longevity in the wild (years), age at maturity (years), fecundity (eggs per reproductive cycle), and body length (cm). We analyze how these four traits affect three vulnerability classes of fish. We raised 2 competing hypotheses and a null. First, we hypothesized that larger-bodied, slower-living fish are more vulnerable. Secondly, we hypothesized that the high fecundity of fishes with “slower” life history traits offsets their low population turnover, so smaller-bodied, faster-lived fishes with lower fecundity are more vulnerable. Lastly, we hypothesized that body size does not predict vulnerability. 
 
