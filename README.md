@@ -17,19 +17,19 @@ The data used for this study was sourced from FishBase, and obtained through the
 The order in which to run our scripts to reproduce our study is as follows:
 
 1. 01_download_data.R
-   Downloads FishBase records using rfishbase.
+    * Downloads FishBase records using rfishbase.
 
 2. 02_clean_data.R
-  * Cleans and filters species records.
+    * Cleans and filters species records.
 
 3. 03_explore.R
-  * Produces exploratory analyses and summary statistics.
+    * Produces exploratory analyses and summary statistics.
 
 4. 04_models.R
-  * Fits statistical models testing the study hypotheses.
+    * Fits statistical models testing the study hypotheses.
 
 5. 05_figures.R
-  * Generates figures and tables used in the report. 
+    * Generates figures and tables used in the report. 
 
 # Required R Packages
 The following R packages were used to access, clean, run analysis on, and visualize the data:
