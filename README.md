@@ -25,3 +25,21 @@ The following R packages were used to access, clean, run analysis on, and visual
 * pwr
 * rfishbase
 * tidyverse
+
+# Order to Run Scripts
+The order in which to run our scripts to reproduce our study is as follows:
+
+1. 01_download_data.R
+* Downloads FishBase records using rfishbase.
+
+2. 02_clean_data.R
+* Cleans and filters species records.
+
+3. 03_explore.R
+* Produces exploratory analyses and summary statistics.
+
+4. 04_models.R
+* Fits statistical models testing the study hypotheses.
+
+5. 05_figures.R
+* Generates figures and tables used in the report. 
