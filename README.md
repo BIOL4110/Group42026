@@ -13,6 +13,24 @@ The data used for this study was sourced from FishBase, and obtained through the
 
 **rfishbase Citation:** C. Boettiger, D. T. Lang and P. C. Wainwright. "rfishbase: exploring, manipulating and visualizing FishBase data from R". In: _Journal of Fish Biology_ 81.6 (Nov. 2012), pp. 2030-2039. DOI: 10.1111/j.1095-8649.2012.03464.x
 
+# Order to Run Scripts
+The order in which to run our scripts to reproduce our study is as follows:
+
+1. 01_download_data.R
+  * Downloads FishBase records using rfishbase.
+
+2. 02_clean_data.R
+  * Cleans and filters species records.
+
+3. 03_explore.R
+  * Produces exploratory analyses and summary statistics.
+
+4. 04_models.R
+  * Fits statistical models testing the study hypotheses.
+
+5. 05_figures.R
+  * Generates figures and tables used in the report. 
+
 # Required R Packages
 The following R packages were used to access, clean, run analysis on, and visualize the data:
 
@@ -26,20 +44,3 @@ The following R packages were used to access, clean, run analysis on, and visual
 * rfishbase
 * tidyverse
 
-# Order to Run Scripts
-The order in which to run our scripts to reproduce our study is as follows:
-
-1. 01_download_data.R
-* Downloads FishBase records using rfishbase.
-
-2. 02_clean_data.R
-* Cleans and filters species records.
-
-3. 03_explore.R
-* Produces exploratory analyses and summary statistics.
-
-4. 04_models.R
-* Fits statistical models testing the study hypotheses.
-
-5. 05_figures.R
-* Generates figures and tables used in the report. 
