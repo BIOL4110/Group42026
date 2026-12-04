@@ -17,7 +17,7 @@ The data used for this study was sourced from FishBase, and obtained through the
 The order in which to run our scripts to reproduce our study is as follows:
 
 1. 01_download_data.R
-  * Downloads FishBase records using rfishbase.
+   Downloads FishBase records using rfishbase.
 
 2. 02_clean_data.R
   * Cleans and filters species records.
