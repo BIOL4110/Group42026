@@ -9,9 +9,9 @@ We examined the effects of life history traits on the intrinsic vulnerability of
 # Data Source
 The data used for this study was sourced from FishBase, and obtained through the accompanying rfishbase package using Rstudio. Users can access the data by installing the rfishbase package directly from the package website (https://docs.ropensci.org/rfishbase/) into their R. Once downloaded, users can explore large, diverse datasets in Rstudio and select specific tables. FishBase is a global database containing many different fish related datasets including information on species, life history, morphology, and more. 
 
-FishBase Citation: Froese, R., & Pauly, D. (Eds.). (2026). FishBase. World Wide Web electronic publication. https://www.fishbase.org/ (June 2026).
+**FishBase Citation:** Froese, R., & Pauly, D. (Eds.). (2026). FishBase. World Wide Web electronic publication. https://www.fishbase.org/ (June 2026).
 
-rfishbase Citation: C. Boettiger, D. T. Lang and P. C. Wainwright. "rfishbase: exploring, manipulating and visualizing FishBase data from R". In: _Journal of Fish Biology_                      81.6 (Nov. 2012), pp. 2030-2039. DOI: 10.1111/j.1095-8649.2012.03464.x
+**rfishbase Citation:** C. Boettiger, D. T. Lang and P. C. Wainwright. "rfishbase: exploring, manipulating and visualizing FishBase data from R". In: _Journal of Fish Biology_ 81.6 (Nov. 2012), pp. 2030-2039. DOI: 10.1111/j.1095-8649.2012.03464.x
 
 # Required R Packages
 The following R packages were used to access, clean, run analysis on, and visualize the data:
